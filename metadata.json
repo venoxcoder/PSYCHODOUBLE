@@ -1,0 +1,6 @@
+{
+  "name": "PSYCHO-DOUBLE",
+  "description": "Interaktiv kasbiy-psixologik muloqot trenajyori — murakkab vaziyatlarni simulyatsiya qilish va kommunikatsiya ko'nikmalarini rivojlantirish platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

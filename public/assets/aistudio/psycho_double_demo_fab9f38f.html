@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYCHO-DOUBLE | Muloqot trenajyori</title>
+<style>
+:root{--navy:#102b46;--blue:#1d5f91;--gold:#c69b45;--bg:#f3f6f9;--ink:#1d2b38;--muted:#667789;--line:#dce4eb;--white:#fff;--green:#23845d;--red:#b94b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#102b46,#1d5f91);color:white;padding:24px max(20px,calc((100% - 1120px)/2));}
+.brand{font-size:12px;letter-spacing:2px;color:#f1d69d;font-weight:800}.headrow{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(27px,4vw,40px);margin:5px 0 4px;letter-spacing:.3px}.subtitle{color:#d9e6f0;margin:0;max-width:720px}
+.pill{border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;font-size:12px;color:#fff}
+main{max-width:1120px;margin:24px auto;padding:0 18px 45px;display:grid;grid-template-columns:310px 1fr;gap:20px}
+.panel,.workspace{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #193a5410}
+.panel{padding:19px;height:max-content}.workspace{padding:22px;min-height:600px}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+.small{font-size:13px;color:var(--muted)}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+select,button,textarea{font:inherit}select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#eaf0f5;color:var(--navy)}button.gold{background:var(--gold);color:#182b3b}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.progress{height:7px;background:#e8eef3;border-radius:99px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.25s}
+.scene{background:#f5f8fb;border:1px solid var(--line);padding:17px;border-radius:13px;margin:15px 0}
+.persona{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--blue);background:#eaf3fa;padding:6px 10px;border-radius:99px}
+.dialogue{display:flex;gap:12px;align-items:flex-start;margin:17px 0}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#e9eef4;color:var(--navy);font-weight:900;flex:none}
+.bubble{background:#f1f4f7;border-radius:4px 14px 14px 14px;padding:13px 15px;max-width:760px}.bubble strong{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.options{display:grid;gap:10px;margin-top:16px}.option{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;padding:13px 15px;font-weight:500}.option:hover{border-color:var(--blue);background:#f6fbff}
+.feedback{padding:15px;border-radius:12px;margin-top:15px;border:1px solid var(--line);background:#fbfcfd}.feedback.good{border-left:4px solid var(--green)}.feedback.warn{border-left:4px solid var(--gold)}
+.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.scorebox{background:#f4f7fa;padding:12px;border-radius:11px;text-align:center}.scorebox b{display:block;font-size:23px;color:var(--navy)}
+.hidden{display:none}.tag{display:inline-block;background:#edf2f6;border-radius:6px;padding:3px 7px;font-size:11px;color:#53677a;margin:3px 3px 0 0}
+footer{max-width:1120px;margin:-25px auto 25px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr}.workspace{min-height:unset}.scoregrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="brand">INTERAKTIV KASBIY-PSIXOLOGIK TRENAJOR</div><h1>PSYCHO-DOUBLE</h1><p class="subtitle">Murakkab muloqot vaziyatlarini xavfsiz muhitda mashq qiling, qarorlaringizni tahlil qiling va kasbiy kommunikatsiya ko‘nikmalarini rivojlantiring.</p></div><div class="pill">DEMO VERSIYA · 1.0</div></div></header>
+<main>
+<aside class="panel">
+<h2>Mashg‘ulot sozlamalari</h2>
+<div class="field"><label for="scenario">Vaziyatni tanlang</label><select id="scenario"><option value="angry">Jahli chiqqan fuqaro</option><option value="distrust">Ishonchsiz va shubhali fuqaro</option><option value="anxious">Hayajonlangan fuqaro</option></select></div>
+<div class="field"><label for="level">Murakkablik darajasi</label><select id="level"><option value="1">Boshlang‘ich</option><option value="2" selected>O‘rta</option><option value="3">Yuqori</option></select></div>
+<div class="field"><label for="goal">Mashq maqsadi</label><select id="goal"><option>Keskinlikni pasaytirish</option><option>Faol tinglash</option><option>To‘g‘ri savol berish</option><option>Hissiy barqarorlik</option></select></div>
+<button id="start" style="width:100%">Mashg‘ulotni boshlash</button>
+<div class="scene"><h3>Trenajor nimalarni baholaydi?</h3><span class="tag">Hurmatli murojaat</span><span class="tag">Faol tinglash</span><span class="tag">Empatiya</span><span class="tag">Vaziyatni aniqlashtirish</span><span class="tag">Keskinlikni pasaytirish</span><p class="small">Baholash o‘quv maqsadida beriladi. Bu rasmiy attestatsiya yoki xodimning psixologik tashxisi emas.</p></div>
+</aside>
+<section class="workspace">
+<div id="welcome"><h2>Muloqot simulyatsiyasiga xush kelibsiz!</h2><p>Chap tomondan vaziyatni tanlang va mashg‘ulotni boshlang. Sizga fuqaro rolidagi virtual suhbatdosh murojaat qiladi. Har bir bosqichda javob variantlaridan birini tanlang.</p><div class="scene"><h3>Qanday ishlaydi?</h3><ol><li>Kasbiy vaziyatni tanlaysiz.</li><li>Virtual suhbatdoshning gapini tinglaysiz.</li><li>Eng maqbul javobni tanlaysiz.</li><li>Tizim javobingiz bo‘yicha izoh va tavsiya beradi.</li><li>Yakuniy natijangizni ko‘rasiz.</li></ol></div><p class="small">Eslatma: ushbu namoyish versiyasi oldindan tuzilgan ssenariylar asosida ishlaydi; internet yoki tashqi AI xizmatiga ulanmaydi.</p></div>
+<div id="training" class="hidden">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><span class="persona" id="persona">● VIRTUAL SUHBATDOSH</span><p class="small" id="stepLabel">1-bosqich</p></div><span class="small" id="levelLabel">Murakkablik: o‘rta</span></div>
+<div class="progress"><span id="progress"></span></div>
+<div class="scene"><h3 id="sceneTitle">Vaziyat</h3><p id="sceneDesc"></p></div>
+<div class="dialogue"><div class="avatar" id="avatar">F</div><div class="bubble"><strong id="speaker">FUQARO</strong><span id="utterance"></span></div></div>
+<h3>Siz qanday javob berasiz?</h3><div class="options" id="options"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions"><button id="next" class="hidden">Keyingi bosqich</button><button id="restart" class="secondary">Mashg‘ulotni qayta boshlash</button></div>
+</div>
+<div id="results" class="hidden"><h2>Mashg‘ulot yakuni</h2><p id="resultIntro"></p><div class="scoregrid"><div class="scorebox"><b id="total">0</b><span class="small">Umumiy ball</span></div><div class="scorebox"><b id="empathy">0</b><span class="small">Empatiya</span></div><div class="scorebox"><b id="control">0</b><span class="small">Vaziyatni boshqarish</span></div></div><div class="scene"><h3>Rivojlantirish bo‘yicha tavsiyalar</h3><ul id="recommendations"></ul></div><p class="small">Natijalar faqat ushbu o‘quv mashg‘uloti doirasidagi tanlovlaringizga asoslangan.</p><button id="again">Yangi mashg‘ulot</button></div>
+</section>
+</main>
+<footer>PSYCHO-DOUBLE — o‘quv prototipi. Haqiqiy xizmat vaziyatlarida qonunchilik, xizmat yo‘riqnomalari va inson huquqlari talablariga amal qilinadi.</footer>
+<script>
+const data={
+angry:{name:"Jahli chiqqan fuqaro",desc:"Fuqaro xizmat ko‘rsatishdan norozi va baland ovozda e’tiroz bildirmoqda.",steps:[
+{say:"Sizlar hech qachon odamni eshitmaysizlar! Bir soatdan beri kutyapman!",opts:[
+{t:"Baland ovozda gapirmang. Tartibni saqlang!",e:0,c:0,why:"Buyruq ohangi keskinlikni oshirishi mumkin. Avval hissiy holatni tan olish va xotirjam ohang muhim."},
+{t:"Sizni kutish charchatganini tushunyapman. Keling, masalani aniqlab olaylik.",e:2,c:2,why:"Bu javob fuqaroning hissiyotini tan oladi va suhbatni muammoni aniqlashga yo‘naltiradi."},
+{t:"Bu mening aybim emas, navbatni kutishingiz kerak.",e:0,c:1,why:"Mas’uliyatdan chekinish nizoni kuchaytirishi mumkin. Xizmat tartibini tushuntirishdan oldin murojaatni tinglang."}]},
+{say:"Menga tushuntirish shart emas! Hozir rahbaringizni chaqiring!",opts:[
+{t:"Rahbarni chaqirish masalasini ko‘rib chiqamiz. Avval murojaatingizni qisqacha tinglasam.",e:2,c:2,why:"Siz talabni inkor qilmadingiz, shu bilan birga vaziyatni aniqlashtirish imkonini yaratdingiz."},
+{t:"Xohlaganingizni qiling, men bandman.",e:0,c:0,why:"Befarq munosabat ishonchni pasaytiradi."},
+{t:"Siz bilan bunday ohangda gaplashmayman.",e:0,c:1,why:"Chegara qo‘yish zarur bo‘lishi mumkin, ammo uni xotirjam va hurmatli ifodalash kerak."}]},
+{say:"Mayli, muammoimni aytaman. Lekin tezroq hal bo‘lishini xohlayman.",opts:[
+{t:"Marhamat, sizni diqqat bilan tinglayman. Qaysi masala bo‘yicha murojaat qilgandingiz?",e:2,c:2,why:"Faol tinglash va ochiq savol muammoni aniq tushunishga yordam beradi."},
+{t:"Hujjatlaringizni bering, gapni cho‘zmang.",e:0,c:1,why:"Shoshiltirish fuqaroning hamkorlikka tayyorligini pasaytirishi mumkin."},
+{t:"Avval tinchlaning, keyin gaplashamiz.",e:1,c:0,why:"Tinchlanishga chaqirishning o‘zi yetarli emas; unga tinglanayotganini his qildiring."}]}
+]},
+distrust:{name:"Ishonchsiz va shubhali fuqaro",desc:"Fuqaro ma’lumot berishga ikkilanmoqda va xodimning maqsadiga shubha bilan qaramoqda.",steps:[
+{say:"Nega sizga hamma ma’lumotimni aytishim kerak? Bu ma’lumotlar qayerga ketadi?",opts:[
+{t:"Savol berishga haqqingiz yo‘q, javob bering.",e:0,c:0,why:"Bosim o‘tkazish ishonchsizlikni kuchaytiradi."},
+{t:"Xavotiringizni tushunaman. Ma’lumot nima maqsadda so‘ralayotganini tushuntirib beraman.",e:2,c:2,why:"Ochiqlik va tushuntirish ishonchni shakllantirishga yordam beradi."},
+{t:"Shunchaki javob bering, bu oddiy tartib.",e:0,c:1,why:"“Shunchaki” deyish savolning mohiyatini e’tiborsiz qoldiradi."}]},
+{say:"Oldin ham murojaat qilganman, hech kim yordam bermagan.",opts:[
+{t:"Oldingi tajribangiz salbiy bo‘lganini tushundim. Hozirgi murojaatingizni alohida ko‘rib chiqamiz.",e:2,c:2,why:"O‘tmishdagi salbiy tajribani tan olish va hozirgi vazifani aniqlash samarali."},
+{t:"Boshqalarning ishiga men javob bermayman.",e:0,c:0,why:"Bu javob mas’uliyatdan qochish sifatida qabul qilinishi mumkin."},
+{t:"Demak, siz hech kimga ishonmaysiz.",e:0,c:0,why:"Yorliq qo‘yish muloqotni murakkablashtiradi."}]},
+{say:"Xo‘p, tushuntirsangiz, ma’lumot beraman.",opts:[
+{t:"Rahmat. Faqat zarur ma’lumotlarni, belgilangan tartibda aniqlashtiramiz.",e:2,c:2,why:"Aniqlik, hurmat va ma’lumotlarni maqsadga muvofiq so‘rash tamoyillariga mos."},
+{t:"Endi kech bo‘ldi, avvalroq aytishingiz kerak edi.",e:0,c:0,why:"Tanbeh berish hamkorlikni susaytiradi."},
+{t:"Hammasini batafsil aytib bering.",e:1,c:1,why:"Faqat zarur va tegishli savollarni berish maqsadga muvofiq."}]}
+]},
+anxious:{name:"Hayajonlangan fuqaro",desc:"Fuqaro xavotirda, gapini izchil bayon qila olmayapti va shoshilmoqda.",steps:[
+{say:"Men juda qo‘rqyapman... Nima qilishni bilmay qoldim.",opts:[
+{t:"O‘zingizni qo‘lga oling, bunday hayajonlanmang.",e:0,c:1,why:"Hissiyotlarni inkor etish odamni yanada yolg‘iz his qildirishi mumkin."},
+{t:"Sizni tushunyapman. Shoshilmaymiz, avval eng muhim holatni aytib bering.",e:2,c:2,why:"Xotirjamlik, empatiya va bosqichma-bosqich savol berish foydali."},
+{t:"Nima bo‘lganini tez ayting.",e:0,c:1,why:"Shoshiltirish hayajonni kuchaytirishi mumkin."}]},
+{say:"Gapirsam, adashib ketaman. Hammasi aralashib ketdi.",opts:[
+{t:"Mayli, birma-bir aniqlashtiramiz. Voqea qachon boshlandi?",e:2,c:2,why:"Bitta aniq savol berish fikrlarni tartibga solishga yordam beradi."},
+{t:"Unda keyinroq keling.",e:0,c:0,why:"Bu yordam so‘rayotgan insonni qo‘llab-quvvatlamaydi."},
+{t:"Nega oldindan tayyorlanib kelmadingiz?",e:0,c:0,why:"Ayblovchi savol muloqotga to‘sqinlik qiladi."}]},
+{say:"Rahmat, endi biroz xotirjam bo‘ldim. Davom etsam bo‘ladimi?",opts:[
+{t:"Albatta. O‘zingizga qulay sur’atda davom eting, men tinglayman.",e:2,c:2,why:"Suhbatdoshga nazorat hissini qaytarish va faol tinglash to‘g‘ri yondashuv."},
+{t:"Endi tezroq gapiring.",e:0,c:0,why:"Bosim hayajonni qayta kuchaytirishi mumkin."},
+{t:"Faqat kerakli joylarini ayting.",e:1,c:1,why:"Aniqlik muhim, lekin avval erkin bayon qilishga imkon berish kerak."}]}
+]}
+};
+let current=null,index=0,total=0,empathy=0,control=0,locked=false;
+const $=id=>document.getElementById(id);
+function start(){current=data[$("scenario").value];index=0;total=0;empathy=0;control=0;locked=false;$("welcome").classList.add("hidden");$("results").classList.add("hidden");$("training").classList.remove("hidden");$("levelLabel").textContent="Murakkablik: "+$("level").selectedOptions[0].text.toLowerCase();render()}
+function render(){let s=current.steps[index];$("persona").textContent="● "+current.name.toUpperCase();$("stepLabel").textContent=(index+1)+" / "+current.steps.length+"-bosqich";$("progress").style.width=(index/current.steps.length*100)+"%";$("sceneTitle").textContent=current.name;$("sceneDesc").textContent=current.desc;$("utterance").textContent=s.say;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("options").innerHTML="";locked=false;s.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="option";b.textContent=(i+1)+". "+o.t;b.onclick=()=>choose(o);$("options").appendChild(b)})}
+function choose(o){if(locked)return;locked=true;total+=o.e+o.c;empathy+=o.e;control+=o.c;document.querySelectorAll(".option").forEach(b=>b.disabled=true);let f=$("feedback");f.className="feedback "+(o.e+o.c>=3?"good":"warn");f.innerHTML="<strong>"+(o.e+o.c>=3?"Maqbul yondashuv":"Rivojlantirish mumkin")+"</strong><p>"+o.why+"</p><span class='small'>Ushbu javob uchun: "+(o.e+o.c)+"/4 ball</span>";$("next").classList.remove("hidden");$("next").textContent=index===current.steps.length-1?"Natijani ko‘rish":"Keyingi bosqich";$("progress").style.width=((index+1)/current.steps.length*100)+"%"}
+function next(){if(!locked)return;if(index<current.steps.length-1){index++;render()}else finish()}
+function finish(){ $("training").classList.add("hidden");$("results").classList.remove("hidden");let max=current.steps.length*4;let pct=Math.round(total/max*100);$("total").textContent=pct+"%";$("empathy").textContent=Math.round(empathy/(current.steps.length*2)*100)+"%";$("control").textContent=Math.round(control/(current.steps.length*2)*100)+"%";$("resultIntro").textContent="Siz "+current.name.toLowerCase()+" vaziyatida "+current.steps.length+" ta muloqot bosqichini yakunladingiz. Natija: "+(pct>=80?"barqaror va maqbul yondashuv":pct>=55?"yaxshi boshlang‘ich ko‘nikma, ayrim jihatlarni mustahkamlash zarur":"qo‘shimcha mashq va tahlil tavsiya etiladi") +".";let tips=[];if(empathy<current.steps.length*1.5)tips.push("Suhbatdoshning hissiy holatini tan olish va empatik iboralardan foydalanishni mashq qiling.");if(control<current.steps.length*1.5)tips.push("Ochiq savollar, vaziyatni bosqichma-bosqich aniqlashtirish va xotirjam ohangni mashq qiling.");tips.push("Suhbat davomida hurmat, xolislik, maxfiylik va qonuniylik tamoyillariga rioya qiling.");$("recommendations").innerHTML=tips.map(x=>"<li>"+x+"</li>").join("")}
+$("start").onclick=start;$("next").onclick=next;$("restart").onclick=start;$("again").onclick=()=>{$("results").classList.add("hidden");$("welcome").classList.remove("hidden")};
+</script>
+</body></html>
